@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Body Compass</title>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Personal Health MVP</p>
+      <h1>Body Compass</h1>
+    </div>
+    <button id="installBtn" class="ghost hidden">ホームに追加</button>
+  </header>
+
+  <main>
+    <section class="card hero">
+      <div>
+        <p id="todayLabel" class="muted"></p>
+        <h2 id="dailyScore">-- 点</h2>
+        <p id="scoreMessage">今日の記録を入力すると、達成度を表示します。</p>
+      </div>
+      <div class="ring"><span id="ringValue">0%</span></div>
+    </section>
+
+    <nav class="tabs" aria-label="機能メニュー">
+      <button class="tab active" data-tab="dashboard">概要</button>
+      <button class="tab" data-tab="meal">食事</button>
+      <button class="tab" data-tab="sleep">睡眠</button>
+      <button class="tab" data-tab="posture">姿勢</button>
+      <button class="tab" data-tab="settings">設定</button>
+    </nav>
+
+    <section id="dashboard" class="panel active">
+      <div class="grid two">
+        <article class="card stat"><span>体重</span><strong id="weightStat">未入力</strong></article>
+        <article class="card stat"><span>摂取カロリー</span><strong id="calorieStat">0 kcal</strong></article>
+        <article class="card stat"><span>睡眠</span><strong id="sleepStat">未入力</strong></article>
+        <article class="card stat"><span>姿勢</span><strong id="postureStat">未入力</strong></article>
+      </div>
+      <article class="card">
+        <h3>今日の改善コメント</h3>
+        <ul id="adviceList" class="advice"></ul>
+      </article>
+      <article class="card">
+        <h3>7日間の記録</h3>
+        <div id="historyList" class="history"></div>
+      </article>
+    </section>
+
+    <section id="meal" class="panel">
+      <article class="card">
+        <h3>食事記録</h3>
+        <label>食事写真<input id="mealPhoto" type="file" accept="image/*" capture="environment"></label>
+        <img id="mealPreview" class="preview hidden" alt="食事写真プレビュー" />
+        <label>食事内容<textarea id="mealText" placeholder="例：鶏むね肉、白米、味噌汁、サラダ"></textarea></label>
+        <div class="grid two">
+          <label>カロリー kcal<input id="calories" type="number" inputmode="numeric" placeholder="例：650"></label>
+          <label>たんぱく質 g<input id="protein" type="number" inputmode="decimal" placeholder="例：35"></label>
+          <label>脂質 g<input id="fat" type="number" inputmode="decimal" placeholder="例：18"></label>
+          <label>炭水化物 g<input id="carbs" type="number" inputmode="decimal" placeholder="例：75"></label>
+        </div>
+        <button id="estimateMeal" class="secondary">内容からざっくり推定</button>
+        <button id="saveMeal">食事を保存</button>
+      </article>
+    </section>
+
+    <section id="sleep" class="panel">
+      <article class="card">
+        <h3>睡眠記録</h3>
+        <div class="grid two">
+          <label>就寝時間<input id="bedTime" type="time"></label>
+          <label>起床時間<input id="wakeTime" type="time"></label>
+        </div>
+        <label>睡眠の質 <span id="sleepQualityText">3</span>/5<input id="sleepQuality" type="range" min="1" max="5" value="3"></label>
+        <label>メモ<textarea id="sleepMemo" placeholder="例：夜中に1回起きた、寝つきが悪かった"></textarea></label>
+        <button id="saveSleep">睡眠を保存</button>
+      </article>
+    </section>
+
+    <section id="posture" class="panel">
+      <article class="card">
+        <h3>姿勢記録</h3>
+        <label>姿勢写真<input id="posturePhoto" type="file" accept="image/*" capture="environment"></label>
+        <img id="posturePreview" class="preview hidden" alt="姿勢写真プレビュー" />
+        <label>姿勢の自己評価 <span id="postureScoreText">3</span>/5<input id="postureScore" type="range" min="1" max="5" value="3"></label>
+        <label>気になる点<textarea id="postureMemo" placeholder="例：猫背、巻き肩、反り腰、首が前に出る"></textarea></label>
+        <button id="savePosture">姿勢を保存</button>
+      </article>
+    </section>
+
+    <section id="settings" class="panel">
+      <article class="card">
+        <h3>目標設定</h3>
+        <div class="grid two">
+          <label>現在体重 kg<input id="weight" type="number" inputmode="decimal" placeholder="例：72"></label>
+          <label>目標体重 kg<input id="targetWeight" type="number" inputmode="decimal" placeholder="例：67"></label>
+          <label>1日の目標カロリー<input id="targetCalories" type="number" inputmode="numeric" value="1800"></label>
+          <label>目標睡眠時間<input id="targetSleep" type="number" inputmode="decimal" value="7"></label>
+        </div>
+        <button id="saveSettings">設定を保存</button>
+        <button id="resetToday" class="danger">今日の記録をリセット</button>
+      </article>
+    </section>
+  </main>
+
+  <footer>医療診断ではなく、生活習慣の記録・改善支援を目的とした個人用アプリです。</footer>
+  <script src="app.js"></script>
+</body>
+</html>
